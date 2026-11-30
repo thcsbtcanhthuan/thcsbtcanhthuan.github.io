@@ -1069,6 +1069,98 @@ body {
   font-size: 14px;
   line-height: 1.7;
   margin-bottom: 18px;
+  white-space: pre-line;
+  word-break: break-word;
+}
+.slide-summary b, .slide-summary strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+.slide-summary i, .slide-summary em {
+  color: #93c5fd;
+}
+.slide-summary u {
+  text-decoration: underline;
+  text-decoration-color: #38bdf8;
+}
+.slide-summary mark {
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+.slide-summary blockquote {
+  border-left: 4px solid #3b82f6;
+  margin: 10px 0;
+  padding: 6px 14px;
+  background: rgba(30, 58, 138, 0.25);
+  border-radius: 0 6px 6px 0;
+  color: #93c5fd;
+  font-style: italic;
+}
+.slide-summary h4 {
+  color: #60a5fa;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 12px 0 6px 0;
+}
+
+/* STYLES FOR RICH POST EDITOR TOOLBAR */
+.fmt-btn {
+  height: 26px;
+  padding: 0 7px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #334155;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.fmt-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+.sym-quick-btn {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  padding: 0;
+}
+.sym-quick-btn:hover {
+  background: #fdf2f8;
+  border-color: #f43f5e;
+  transform: scale(1.15);
+}
+.sym-grid-btn {
+  height: 25px;
+  padding: 0 7px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11.5px;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.15s ease;
+}
+.sym-grid-btn:hover {
+  background: #fee2e2;
+  border-color: #f87171;
+  color: #991b1b;
+  transform: translateY(-1px);
 }
 .slide-attachment-box {
   background: rgba(16, 185, 129, 0.15);
@@ -1114,9 +1206,11 @@ body {
   background: rgba(15, 23, 42, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-md);
-  padding: 16px;
+  padding: 14px 14px 10px;
   display: flex;
   flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
 }
 .sidebar-header {
   display: flex;
@@ -1131,7 +1225,8 @@ body {
   letter-spacing: 0.5px;
 }
 .showcase-news-list {
-  max-height: 250px;
+  flex: 1 1 0%;
+  min-height: 0;
   overflow-y: auto;
   padding-right: 4px;
 }
@@ -1177,7 +1272,8 @@ body {
 
 /* H2: HỘP 10 THÔNG BÁO QUAN TRỌNG TỰ CHẠY LƯỚT LÊN & CHO PHÉP CUỘN CHUỘT */
 .vertical-news-ticker-container {
-  height: 240px;
+  flex: 1 1 0%;
+  min-height: 0;
   overflow-y: auto;
   position: relative;
   background: rgba(15, 23, 42, 0.4);
@@ -1331,6 +1427,7 @@ body {
 @media (max-width: 768px) {
   .showcase-container { grid-template-columns: 1fr !important; }
   .showcase-slider-wrapper { grid-column: span 1; }
+  .showcase-sidebar { min-height: 340px !important; height: 340px !important; }
 }
 .showcase-slider-wrapper {
   padding: 16px 18px !important;
@@ -1350,32 +1447,45 @@ body {
   margin-bottom: 10px !important;
 }
 .showcase-sidebar {
-  padding: 10px 12px !important;
+  padding: 12px 12px 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
 }
 .sidebar-header {
   padding-bottom: 6px !important;
   margin-bottom: 8px !important;
   font-size: 11.5px !important;
+  flex-shrink: 0 !important;
 }
 .showcase-news-list {
-  height: 215px !important;
-  max-height: 215px !important;
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  padding-right: 4px !important;
 }
 .news-mini-item {
-  padding: 6px 8px !important;
-  margin-bottom: 4px !important;
+  padding: 8px 10px !important;
+  margin-bottom: 5px !important;
 }
 .news-mini-title {
-  font-size: 12px !important;
-  line-height: 1.35 !important;
+  font-size: 12.5px !important;
+  line-height: 1.4 !important;
 }
 .news-mini-date {
   font-size: 10.5px !important;
   margin-top: 2px !important;
 }
 .vertical-news-ticker-container {
-  height: 215px !important;
-  padding: 4px 6px !important;
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  max-height: none !important;
+  padding: 6px 8px !important;
+  overflow-y: auto !important;
 }
 .vertical-ticker-item {
   padding: 6px 8px !important;
@@ -1936,6 +2046,10 @@ html, body {
         <div class="showcase-news-list" id="showcaseNewsList">
           <!-- Rendered dynamically: 10 latest activity posts -->
         </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; padding-top:6px; border-top:1px dashed rgba(255,255,255,0.1); font-size:10.5px; color:#94a3b8; flex-shrink:0;">
+          <span>💡 Nhấp tin để xem chi tiết</span>
+          <a href="#lich-tuan" onclick="openTabNav('tab-thongbao-content', event)" style="color:#fb923c; text-decoration:none; font-weight:600;">Xem tất cả ➔</a>
+        </div>
       </div>
 
       <!-- CỘT PHẢI CÙNG (CỘT PHẢI H1): 10 TIN QUAN TRỌNG DO ADMIN CHỈ ĐỊNH (TỰ CHẠY VÒNG LÊN) -->
@@ -1949,7 +2063,7 @@ html, body {
             <!-- Rendered dynamically: 10 important notices -->
           </div>
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px; font-size:10.5px; color:#94a3b8;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; padding-top:6px; border-top:1px dashed rgba(255,255,255,0.1); font-size:10.5px; color:#94a3b8; flex-shrink:0;">
           <span>💡 Rê chuột dừng đọc</span>
           <a href="#lich-tuan" onclick="openTabNav('tab-thongbao-content', event)" style="color:#fde047; text-decoration:none; font-weight:600;">Xem tất cả ➔</a>
         </div>
@@ -2431,8 +2545,168 @@ html, body {
         <div style="margin-bottom:10px;">
           <input type="text" id="edPostTitle" placeholder="Tiêu đề bài viết (Bắt buộc)..." style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:6px; font-size:13.5px; font-weight:600; box-sizing:border-box;">
         </div>
-        <div style="margin-bottom:10px;">
-          <textarea id="edPostContent" rows="5" placeholder="Nhập nội dung bài viết (hoặc dán từ Facebook; có thể bấm Ctrl + V trực tiếp tại đây để dán ảnh từ clipboard)..." onpaste="handleSmartImagePaste(event, 'editor')" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; font-family:inherit; box-sizing:border-box;"></textarea>
+        <div style="margin-bottom:12px;">
+<!-- THANH CÔNG CỤ ĐỊNH DẠNG & CHÈN KÝ HIỆU ĐẶC BIỆT (HOA, VUI NHỘN, BIỂU TƯỢNG) -->
+        <div class="editor-toolbar-box" style="background:#f8fafc; border:1px solid #cbd5e1; border-bottom:none; border-radius:7px 7px 0 0; padding:7px 10px; display:flex; flex-direction:column; gap:6px;">
+          <!-- HÀNG 1: CÁC NÚT ĐỊNH DẠNG VĂN BẢN (BOLD, ITALIC, MÀU SẮC, TIÊU ĐỀ, DANH SÁCH) -->
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
+            <span style="font-size:11.5px; font-weight:700; color:#475569; margin-right:3px;">📝 Định dạng:</span>
+            <button type="button" title="In đậm (Bold)" onclick="formatPostText('bold', 'edPostContent')" class="fmt-btn" style="font-weight:800;">B</button>
+            <button type="button" title="In nghiêng (Italic)" onclick="formatPostText('italic', 'edPostContent')" class="fmt-btn" style="font-style:italic; font-weight:700;">I</button>
+            <button type="button" title="Gạch chân (Underline)" onclick="formatPostText('underline', 'edPostContent')" class="fmt-btn" style="text-decoration:underline; font-weight:700;">U</button>
+            <button type="button" title="Đánh dấu nền vàng nổi bật" onclick="formatPostText('highlight', 'edPostContent')" class="fmt-btn" style="background:#fef08a; color:#854d0e; font-weight:700; border-color:#facc15;">🖍️ Nổi bật</button>
+
+            <span style="display:inline-block; width:1px; height:18px; background:#cbd5e1; margin:0 3px;"></span>
+
+            <span style="font-size:11px; font-weight:700; color:#475569; margin-right:1px;">Màu:</span>
+            <button type="button" title="Màu đỏ" onclick="formatPostText('red', 'edPostContent')" style="width:20px; height:20px; border-radius:50%; background:#dc2626; border:1px solid #991b1b; cursor:pointer;" aria-label="Đỏ"></button>
+            <button type="button" title="Màu xanh dương" onclick="formatPostText('blue', 'edPostContent')" style="width:20px; height:20px; border-radius:50%; background:#2563eb; border:1px solid #1d4ed8; cursor:pointer;" aria-label="Xanh"></button>
+            <button type="button" title="Màu xanh lá" onclick="formatPostText('green', 'edPostContent')" style="width:20px; height:20px; border-radius:50%; background:#16a34a; border:1px solid #15803d; cursor:pointer;" aria-label="Xanh lá"></button>
+            <button type="button" title="Màu vàng cam" onclick="formatPostText('yellow', 'edPostContent')" style="width:20px; height:20px; border-radius:50%; background:#d97706; border:1px solid #b45309; cursor:pointer;" aria-label="Vàng"></button>
+
+            <span style="display:inline-block; width:1px; height:18px; background:#cbd5e1; margin:0 3px;"></span>
+
+            <button type="button" title="Tiêu đề phụ H4" onclick="formatPostText('h4', 'edPostContent')" class="fmt-btn" style="font-weight:700; color:#1e40af;">H4 Tiêu đề</button>
+            <button type="button" title="Gạch đầu dòng danh sách" onclick="formatPostText('bullet', 'edPostContent')" class="fmt-btn">• Danh sách</button>
+            <button type="button" title="Khung trích dẫn nổi bật" onclick="formatPostText('quote', 'edPostContent')" class="fmt-btn">❝ Trích dẫn</button>
+            <button type="button" title="Đường kẻ ngang phân cách" onclick="formatPostText('hr', 'edPostContent')" class="fmt-btn">➖ Kẻ ngang</button>
+
+            <div style="margin-left:auto; display:flex; align-items:center; gap:5px;">
+              <button type="button" id="edPostContentPreviewBtn" onclick="toggleLivePostPreview('edPostContent')" style="height:26px; padding:0 9px; border:1px solid #93c5fd; background:#eff6ff; color:#1d4ed8; border-radius:4px; cursor:pointer; font-size:11.5px; font-weight:700; display:inline-flex; align-items:center; gap:4px;">👁️ Xem trước bài đăng</button>
+            </div>
+          </div>
+
+          <!-- HÀNG 2: THANH CHÈN NHANH BIỂU TƯỢNG (HOA LÁ, VUI NHỘN, HỌC TẬP, TRANG TRÍ) -->
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:3px; padding-top:5px; border-top:1px dashed #e2e8f0;">
+            <span style="font-size:11.5px; font-weight:700; color:#e11d48; margin-right:3px;">🌸 Chèn nhanh:</span>
+            <button type="button" title="Hoa đào" onclick="insertSpecialSymbol('🌸', 'edPostContent')" class="sym-quick-btn">🌸</button>
+            <button type="button" title="Hoa dâm bụt" onclick="insertSpecialSymbol('🌺', 'edPostContent')" class="sym-quick-btn">🌺</button>
+            <button type="button" title="Hoa hướng dương" onclick="insertSpecialSymbol('🌻', 'edPostContent')" class="sym-quick-btn">🌻</button>
+            <button type="button" title="Bó hoa chúc mừng" onclick="insertSpecialSymbol('💐', 'edPostContent')" class="sym-quick-btn">💐</button>
+            <button type="button" title="Hoa hồng" onclick="insertSpecialSymbol('🌹', 'edPostContent')" class="sym-quick-btn">🌹</button>
+            <button type="button" title="Cỏ 4 lá may mắn" onclick="insertSpecialSymbol('🍀', 'edPostContent')" class="sym-quick-btn">🍀</button>
+            <button type="button" title="Lá xanh tươi" onclick="insertSpecialSymbol('🌿', 'edPostContent')" class="sym-quick-btn">🌿</button>
+
+            <span style="display:inline-block; width:1px; height:16px; background:#cbd5e1; margin:0 2px;"></span>
+
+            <button type="button" title="Lấp lánh" onclick="insertSpecialSymbol('✨', 'edPostContent')" class="sym-quick-btn">✨</button>
+            <button type="button" title="Ngôi sao" onclick="insertSpecialSymbol('⭐', 'edPostContent')" class="sym-quick-btn">⭐</button>
+            <button type="button" title="Pháo hoa chúc mừng" onclick="insertSpecialSymbol('🎉', 'edPostContent')" class="sym-quick-btn">🎉</button>
+            <button type="button" title="Vỗ tay hoan hô" onclick="insertSpecialSymbol('👏', 'edPostContent')" class="sym-quick-btn">👏</button>
+            <button type="button" title="Trái tim yêu thương" onclick="insertSpecialSymbol('❤️', 'edPostContent')" class="sym-quick-btn">❤️</button>
+            <button type="button" title="Thích / Tuyệt vời" onclick="insertSpecialSymbol('👍', 'edPostContent')" class="sym-quick-btn">👍</button>
+            <button type="button" title="Điểm 100 tuyệt đối" onclick="insertSpecialSymbol('💯', 'edPostContent')" class="sym-quick-btn">💯</button>
+
+            <span style="display:inline-block; width:1px; height:16px; background:#cbd5e1; margin:0 2px;"></span>
+
+            <button type="button" title="Sách vở học tập" onclick="insertSpecialSymbol('📚', 'edPostContent')" class="sym-quick-btn">📚</button>
+            <button type="button" title="Mũ cử nhân / Thành công" onclick="insertSpecialSymbol('🎓', 'edPostContent')" class="sym-quick-btn">🎓</button>
+            <button type="button" title="Ngôi trường thân yêu" onclick="insertSpecialSymbol('🏫', 'edPostContent')" class="sym-quick-btn">🏫</button>
+            <button type="button" title="Khiên bảo vệ / An toàn" onclick="insertSpecialSymbol('🛡️', 'edPostContent')" class="sym-quick-btn">🛡️</button>
+            <button type="button" title="Loa phát thanh thông báo" onclick="insertSpecialSymbol('📢', 'edPostContent')" class="sym-quick-btn">📢</button>
+            <button type="button" title="Ghim chú ý" onclick="insertSpecialSymbol('📌', 'edPostContent')" class="sym-quick-btn">📌</button>
+            <button type="button" title="Bàn tay chỉ dẫn" onclick="insertSpecialSymbol('👉', 'edPostContent')" class="sym-quick-btn">👉</button>
+            <button type="button" title="Hoa văn kim cương" onclick="insertSpecialSymbol('❖', 'edPostContent')" class="sym-quick-btn">❖</button>
+            <button type="button" title="Ngôi sao hoa văn" onclick="insertSpecialSymbol('★', 'edPostContent')" class="sym-quick-btn">★</button>
+
+            <button type="button" onclick="toggleSymbolPicker('edPostContentSymbolPicker')" style="height:25px; padding:0 8px; margin-left:auto; border:1px solid #f43f5e; background:#fff1f2; color:#e11d48; border-radius:4px; cursor:pointer; font-size:11.5px; font-weight:700; display:inline-flex; align-items:center; gap:3px;">
+              🎨 Kho hoa &amp; Biểu tượng đầy đủ ▾
+            </button>
+          </div>
+
+          <!-- BẢNG CHỌN TẤT CẢ BIỂU TƯỢNG PHÂN THEO NHÓM (ẨN / HIỆN KHI BẤM NÚT) -->
+          <div id="edPostContentSymbolPicker" style="display:none; margin-top:4px; padding:10px; background:#ffffff; border:1px solid #fda4af; border-radius:6px; box-shadow:0 4px 12px rgba(225,29,72,0.12); max-height:220px; overflow-y:auto;">
+            <div style="font-size:11px; font-weight:700; color:#be123c; margin-bottom:4px;">🌸 HOA LÁ &amp; THIÊN NHIÊN:</div>
+            <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px;">
+              <button type="button" onclick="insertSpecialSymbol('🌸', 'edPostContent')" class="sym-grid-btn">🌸 Hoa đào</button>
+              <button type="button" onclick="insertSpecialSymbol('🌺', 'edPostContent')" class="sym-grid-btn">🌺 Dâm bụt</button>
+              <button type="button" onclick="insertSpecialSymbol('🌻', 'edPostContent')" class="sym-grid-btn">🌻 Hướng dương</button>
+              <button type="button" onclick="insertSpecialSymbol('💐', 'edPostContent')" class="sym-grid-btn">💐 Bó hoa</button>
+              <button type="button" onclick="insertSpecialSymbol('🌹', 'edPostContent')" class="sym-grid-btn">🌹 Hoa hồng</button>
+              <button type="button" onclick="insertSpecialSymbol('🌷', 'edPostContent')" class="sym-grid-btn">🌷 Tulip</button>
+              <button type="button" onclick="insertSpecialSymbol('🌼', 'edPostContent')" class="sym-grid-btn">🌼 Hoa cúc</button>
+              <button type="button" onclick="insertSpecialSymbol('🍀', 'edPostContent')" class="sym-grid-btn">🍀 4 Lá</button>
+              <button type="button" onclick="insertSpecialSymbol('🌿', 'edPostContent')" class="sym-grid-btn">🌿 Nhánh lá</button>
+              <button type="button" onclick="insertSpecialSymbol('🌱', 'edPostContent')" class="sym-grid-btn">🌱 Mầm xanh</button>
+              <button type="button" onclick="insertSpecialSymbol('🌾', 'edPostContent')" class="sym-grid-btn">🌾 Bông lúa</button>
+              <button type="button" onclick="insertSpecialSymbol('🍁', 'edPostContent')" class="sym-grid-btn">🍁 Lá phong</button>
+              <button type="button" onclick="insertSpecialSymbol('🍃', 'edPostContent')" class="sym-grid-btn">🍃 Lá bay</button>
+              <button type="button" onclick="insertSpecialSymbol('🏵️', 'edPostContent')" class="sym-grid-btn">🏵️ Huân chương</button>
+              <button type="button" onclick="insertSpecialSymbol('🪴', 'edPostContent')" class="sym-grid-btn">🪴 Chậu cây</button>
+            </div>
+
+            <div style="font-size:11px; font-weight:700; color:#b45309; margin-bottom:4px;">😄 VUI NHỘN, CẢM XÚC &amp; KHEN THƯỞNG:</div>
+            <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px;">
+              <button type="button" onclick="insertSpecialSymbol('😊', 'edPostContent')" class="sym-grid-btn">😊 Cười tươi</button>
+              <button type="button" onclick="insertSpecialSymbol('🥰', 'edPostContent')" class="sym-grid-btn">🥰 Yêu thích</button>
+              <button type="button" onclick="insertSpecialSymbol('🎉', 'edPostContent')" class="sym-grid-btn">🎉 Pháo hoa</button>
+              <button type="button" onclick="insertSpecialSymbol('✨', 'edPostContent')" class="sym-grid-btn">✨ Lấp lánh</button>
+              <button type="button" onclick="insertSpecialSymbol('⭐', 'edPostContent')" class="sym-grid-btn">⭐ Ngôi sao</button>
+              <button type="button" onclick="insertSpecialSymbol('🌟', 'edPostContent')" class="sym-grid-btn">🌟 Tỏa sáng</button>
+              <button type="button" onclick="insertSpecialSymbol('🔥', 'edPostContent')" class="sym-grid-btn">🔥 Sôi nổi</button>
+              <button type="button" onclick="insertSpecialSymbol('👏', 'edPostContent')" class="sym-grid-btn">👏 Hoan hô</button>
+              <button type="button" onclick="insertSpecialSymbol('👍', 'edPostContent')" class="sym-grid-btn">👍 Tuyệt vời</button>
+              <button type="button" onclick="insertSpecialSymbol('❤️', 'edPostContent')" class="sym-grid-btn">❤️ Trái tim</button>
+              <button type="button" onclick="insertSpecialSymbol('💖', 'edPostContent')" class="sym-grid-btn">💖 Yêu thương</button>
+              <button type="button" onclick="insertSpecialSymbol('💯', 'edPostContent')" class="sym-grid-btn">💯 100 Điểm</button>
+              <button type="button" onclick="insertSpecialSymbol('🎯', 'edPostContent')" class="sym-grid-btn">🎯 Trúng đích</button>
+              <button type="button" onclick="insertSpecialSymbol('🏆', 'edPostContent')" class="sym-grid-btn">🏆 Cúp vàng</button>
+              <button type="button" onclick="insertSpecialSymbol('🥇', 'edPostContent')" class="sym-grid-btn">🥇 Giải Nhất</button>
+              <button type="button" onclick="insertSpecialSymbol('🎈', 'edPostContent')" class="sym-grid-btn">🎈 Khinh khí cầu</button>
+              <button type="button" onclick="insertSpecialSymbol('🥳', 'edPostContent')" class="sym-grid-btn">🥳 Chúc mừng</button>
+            </div>
+
+            <div style="font-size:11px; font-weight:700; color:#1d4ed8; margin-bottom:4px;">🏫 TRƯỜNG HỌC, HỌC TẬP &amp; TRI THỨC:</div>
+            <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px;">
+              <button type="button" onclick="insertSpecialSymbol('📚', 'edPostContent')" class="sym-grid-btn">📚 Sách vở</button>
+              <button type="button" onclick="insertSpecialSymbol('📖', 'edPostContent')" class="sym-grid-btn">📖 Đọc sách</button>
+              <button type="button" onclick="insertSpecialSymbol('🎓', 'edPostContent')" class="sym-grid-btn">🎓 Cử nhân</button>
+              <button type="button" onclick="insertSpecialSymbol('✏️', 'edPostContent')" class="sym-grid-btn">✏️ Bút chì</button>
+              <button type="button" onclick="insertSpecialSymbol('🖋️', 'edPostContent')" class="sym-grid-btn">🖋️ Bút máy</button>
+              <button type="button" onclick="insertSpecialSymbol('📝', 'edPostContent')" class="sym-grid-btn">📝 Ghi chép</button>
+              <button type="button" onclick="insertSpecialSymbol('🏫', 'edPostContent')" class="sym-grid-btn">🏫 Trường học</button>
+              <button type="button" onclick="insertSpecialSymbol('🎒', 'edPostContent')" class="sym-grid-btn">🎒 Cặp sách</button>
+              <button type="button" onclick="insertSpecialSymbol('📐', 'edPostContent')" class="sym-grid-btn">📐 Thước kẻ</button>
+              <button type="button" onclick="insertSpecialSymbol('🔔', 'edPostContent')" class="sym-grid-btn">🔔 Trống trường</button>
+              <button type="button" onclick="insertSpecialSymbol('👨‍🏫', 'edPostContent')" class="sym-grid-btn">👨‍🏫 Thầy giáo</button>
+              <button type="button" onclick="insertSpecialSymbol('👩‍🎓', 'edPostContent')" class="sym-grid-btn">👩‍🎓 Nữ sinh</button>
+              <button type="button" onclick="insertSpecialSymbol('💡', 'edPostContent')" class="sym-grid-btn">💡 Sáng tạo</button>
+            </div>
+
+            <div style="font-size:11px; font-weight:700; color:#047857; margin-bottom:4px;">🛡️ AN TOÀN, THÔNG BÁO &amp; CHỈ DẪN:</div>
+            <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px;">
+              <button type="button" onclick="insertSpecialSymbol('🛡️', 'edPostContent')" class="sym-grid-btn">🛡️ An toàn</button>
+              <button type="button" onclick="insertSpecialSymbol('📢', 'edPostContent')" class="sym-grid-btn">📢 Loa báo</button>
+              <button type="button" onclick="insertSpecialSymbol('📌', 'edPostContent')" class="sym-grid-btn">📌 Ghim tin</button>
+              <button type="button" onclick="insertSpecialSymbol('🔴', 'edPostContent')" class="sym-grid-btn">🔴 Nút đỏ</button>
+              <button type="button" onclick="insertSpecialSymbol('🟢', 'edPostContent')" class="sym-grid-btn">🟢 Nút xanh</button>
+              <button type="button" onclick="insertSpecialSymbol('⚡', 'edPostContent')" class="sym-grid-btn">⚡ Nóng hổi</button>
+              <button type="button" onclick="insertSpecialSymbol('🚨', 'edPostContent')" class="sym-grid-btn">🚨 Khẩn cấp</button>
+              <button type="button" onclick="insertSpecialSymbol('⚠️', 'edPostContent')" class="sym-grid-btn">⚠️ Lưu ý</button>
+              <button type="button" onclick="insertSpecialSymbol('✅', 'edPostContent')" class="sym-grid-btn">✅ Đạt chuẩn</button>
+              <button type="button" onclick="insertSpecialSymbol('👉', 'edPostContent')" class="sym-grid-btn">👉 Chỉ tay</button>
+              <button type="button" onclick="insertSpecialSymbol('➔', 'edPostContent')" class="sym-grid-btn">➔ Mũi tên</button>
+              <button type="button" onclick="insertSpecialSymbol('📍', 'edPostContent')" class="sym-grid-btn">📍 Địa điểm</button>
+            </div>
+
+            <div style="font-size:11px; font-weight:700; color:#475569; margin-bottom:4px;">❖ KÝ HIỆU &amp; HOA VĂN TRANG TRÍ:</div>
+            <div style="display:flex; flex-wrap:wrap; gap:4px;">
+              <button type="button" onclick="insertSpecialSymbol('❖', 'edPostContent')" class="sym-grid-btn">❖ Hoa thị</button>
+              <button type="button" onclick="insertSpecialSymbol('✦', 'edPostContent')" class="sym-grid-btn">✦ Ngôi sao 4 cánh</button>
+              <button type="button" onclick="insertSpecialSymbol('★', 'edPostContent')" class="sym-grid-btn">★ Sao đặc</button>
+              <button type="button" onclick="insertSpecialSymbol('✪', 'edPostContent')" class="sym-grid-btn">✪ Sao tròn</button>
+              <button type="button" onclick="insertSpecialSymbol('•', 'edPostContent')" class="sym-grid-btn">• Dấu chấm tròn</button>
+              <button type="button" onclick="insertSpecialSymbol('━━━━━', 'edPostContent')" class="sym-grid-btn">━━━━━ Thanh kẻ</button>
+              <button type="button" onclick="insertSpecialSymbol('─═☆', 'edPostContent')" class="sym-grid-btn">─═☆ Đuôi sao</button>
+              <button type="button" onclick="insertSpecialSymbol('«', 'edPostContent')" class="sym-grid-btn">« Ngoặc kép trái</button>
+              <button type="button" onclick="insertSpecialSymbol('»', 'edPostContent')" class="sym-grid-btn">» Ngoặc kép phải</button>
+              <button type="button" onclick="insertSpecialSymbol('👑', 'edPostContent')" class="sym-grid-btn">👑 Vương miện</button>
+              <button type="button" onclick="insertSpecialSymbol('💎', 'edPostContent')" class="sym-grid-btn">💎 Kim cương</button>
+            </div>
+          </div>
+        </div>
+          <textarea id="edPostContent" oninput="updateLivePostPreview('edPostContent')" rows="5" placeholder="Nhập nội dung bài viết (sử dụng thanh công cụ phía trên để định dạng chữ, chèn hoa & biểu tượng cảm xúc; hỗ trợ bấm Ctrl + V để dán ảnh)..." onpaste="handleSmartImagePaste(event, 'editor')" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-top:none; border-radius:0 0 7px 7px; font-size:13px; font-family:inherit; box-sizing:border-box;"></textarea>
+          <div id="edPostContentPreview" style="display:none; margin-top:8px; padding:12px 14px; background:#0f172a; color:#e2e8f0; border:1px solid #38bdf8; border-radius:6px; font-size:13.5px; line-height:1.65; white-space:pre-line; max-height:220px; overflow-y:auto;"></div>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -2793,8 +3067,168 @@ html, body {
             </label>
           </div>
         </div>
-        <div style="margin-bottom:10px;">
-          <textarea id="postContent" onpaste="handleSmartImagePaste(event, 'admin')" placeholder="Nội dung tóm tắt chi tiết bài viết (hỗ trợ bấm Ctrl + V để dán ảnh trực tiếp từ Facebook/Zalo)..." rows="3" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; box-sizing:border-box;"></textarea>
+        <div style="margin-bottom:12px;">
+<!-- THANH CÔNG CỤ ĐỊNH DẠNG & CHÈN KÝ HIỆU ĐẶC BIỆT (HOA, VUI NHỘN, BIỂU TƯỢNG) -->
+        <div class="editor-toolbar-box" style="background:#f8fafc; border:1px solid #cbd5e1; border-bottom:none; border-radius:7px 7px 0 0; padding:7px 10px; display:flex; flex-direction:column; gap:6px;">
+          <!-- HÀNG 1: CÁC NÚT ĐỊNH DẠNG VĂN BẢN (BOLD, ITALIC, MÀU SẮC, TIÊU ĐỀ, DANH SÁCH) -->
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
+            <span style="font-size:11.5px; font-weight:700; color:#475569; margin-right:3px;">📝 Định dạng:</span>
+            <button type="button" title="In đậm (Bold)" onclick="formatPostText('bold', 'postContent')" class="fmt-btn" style="font-weight:800;">B</button>
+            <button type="button" title="In nghiêng (Italic)" onclick="formatPostText('italic', 'postContent')" class="fmt-btn" style="font-style:italic; font-weight:700;">I</button>
+            <button type="button" title="Gạch chân (Underline)" onclick="formatPostText('underline', 'postContent')" class="fmt-btn" style="text-decoration:underline; font-weight:700;">U</button>
+            <button type="button" title="Đánh dấu nền vàng nổi bật" onclick="formatPostText('highlight', 'postContent')" class="fmt-btn" style="background:#fef08a; color:#854d0e; font-weight:700; border-color:#facc15;">🖍️ Nổi bật</button>
+
+            <span style="display:inline-block; width:1px; height:18px; background:#cbd5e1; margin:0 3px;"></span>
+
+            <span style="font-size:11px; font-weight:700; color:#475569; margin-right:1px;">Màu:</span>
+            <button type="button" title="Màu đỏ" onclick="formatPostText('red', 'postContent')" style="width:20px; height:20px; border-radius:50%; background:#dc2626; border:1px solid #991b1b; cursor:pointer;" aria-label="Đỏ"></button>
+            <button type="button" title="Màu xanh dương" onclick="formatPostText('blue', 'postContent')" style="width:20px; height:20px; border-radius:50%; background:#2563eb; border:1px solid #1d4ed8; cursor:pointer;" aria-label="Xanh"></button>
+            <button type="button" title="Màu xanh lá" onclick="formatPostText('green', 'postContent')" style="width:20px; height:20px; border-radius:50%; background:#16a34a; border:1px solid #15803d; cursor:pointer;" aria-label="Xanh lá"></button>
+            <button type="button" title="Màu vàng cam" onclick="formatPostText('yellow', 'postContent')" style="width:20px; height:20px; border-radius:50%; background:#d97706; border:1px solid #b45309; cursor:pointer;" aria-label="Vàng"></button>
+
+            <span style="display:inline-block; width:1px; height:18px; background:#cbd5e1; margin:0 3px;"></span>
+
+            <button type="button" title="Tiêu đề phụ H4" onclick="formatPostText('h4', 'postContent')" class="fmt-btn" style="font-weight:700; color:#1e40af;">H4 Tiêu đề</button>
+            <button type="button" title="Gạch đầu dòng danh sách" onclick="formatPostText('bullet', 'postContent')" class="fmt-btn">• Danh sách</button>
+            <button type="button" title="Khung trích dẫn nổi bật" onclick="formatPostText('quote', 'postContent')" class="fmt-btn">❝ Trích dẫn</button>
+            <button type="button" title="Đường kẻ ngang phân cách" onclick="formatPostText('hr', 'postContent')" class="fmt-btn">➖ Kẻ ngang</button>
+
+            <div style="margin-left:auto; display:flex; align-items:center; gap:5px;">
+              <button type="button" id="postContentPreviewBtn" onclick="toggleLivePostPreview('postContent')" style="height:26px; padding:0 9px; border:1px solid #93c5fd; background:#eff6ff; color:#1d4ed8; border-radius:4px; cursor:pointer; font-size:11.5px; font-weight:700; display:inline-flex; align-items:center; gap:4px;">👁️ Xem trước bài đăng</button>
+            </div>
+          </div>
+
+          <!-- HÀNG 2: THANH CHÈN NHANH BIỂU TƯỢNG (HOA LÁ, VUI NHỘN, HỌC TẬP, TRANG TRÍ) -->
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:3px; padding-top:5px; border-top:1px dashed #e2e8f0;">
+            <span style="font-size:11.5px; font-weight:700; color:#e11d48; margin-right:3px;">🌸 Chèn nhanh:</span>
+            <button type="button" title="Hoa đào" onclick="insertSpecialSymbol('🌸', 'postContent')" class="sym-quick-btn">🌸</button>
+            <button type="button" title="Hoa dâm bụt" onclick="insertSpecialSymbol('🌺', 'postContent')" class="sym-quick-btn">🌺</button>
+            <button type="button" title="Hoa hướng dương" onclick="insertSpecialSymbol('🌻', 'postContent')" class="sym-quick-btn">🌻</button>
+            <button type="button" title="Bó hoa chúc mừng" onclick="insertSpecialSymbol('💐', 'postContent')" class="sym-quick-btn">💐</button>
+            <button type="button" title="Hoa hồng" onclick="insertSpecialSymbol('🌹', 'postContent')" class="sym-quick-btn">🌹</button>
+            <button type="button" title="Cỏ 4 lá may mắn" onclick="insertSpecialSymbol('🍀', 'postContent')" class="sym-quick-btn">🍀</button>
+            <button type="button" title="Lá xanh tươi" onclick="insertSpecialSymbol('🌿', 'postContent')" class="sym-quick-btn">🌿</button>
+
+            <span style="display:inline-block; width:1px; height:16px; background:#cbd5e1; margin:0 2px;"></span>
+
+            <button type="button" title="Lấp lánh" onclick="insertSpecialSymbol('✨', 'postContent')" class="sym-quick-btn">✨</button>
+            <button type="button" title="Ngôi sao" onclick="insertSpecialSymbol('⭐', 'postContent')" class="sym-quick-btn">⭐</button>
+            <button type="button" title="Pháo hoa chúc mừng" onclick="insertSpecialSymbol('🎉', 'postContent')" class="sym-quick-btn">🎉</button>
+            <button type="button" title="Vỗ tay hoan hô" onclick="insertSpecialSymbol('👏', 'postContent')" class="sym-quick-btn">👏</button>
+            <button type="button" title="Trái tim yêu thương" onclick="insertSpecialSymbol('❤️', 'postContent')" class="sym-quick-btn">❤️</button>
+            <button type="button" title="Thích / Tuyệt vời" onclick="insertSpecialSymbol('👍', 'postContent')" class="sym-quick-btn">👍</button>
+            <button type="button" title="Điểm 100 tuyệt đối" onclick="insertSpecialSymbol('💯', 'postContent')" class="sym-quick-btn">💯</button>
+
+            <span style="display:inline-block; width:1px; height:16px; background:#cbd5e1; margin:0 2px;"></span>
+
+            <button type="button" title="Sách vở học tập" onclick="insertSpecialSymbol('📚', 'postContent')" class="sym-quick-btn">📚</button>
+            <button type="button" title="Mũ cử nhân / Thành công" onclick="insertSpecialSymbol('🎓', 'postContent')" class="sym-quick-btn">🎓</button>
+            <button type="button" title="Ngôi trường thân yêu" onclick="insertSpecialSymbol('🏫', 'postContent')" class="sym-quick-btn">🏫</button>
+            <button type="button" title="Khiên bảo vệ / An toàn" onclick="insertSpecialSymbol('🛡️', 'postContent')" class="sym-quick-btn">🛡️</button>
+            <button type="button" title="Loa phát thanh thông báo" onclick="insertSpecialSymbol('📢', 'postContent')" class="sym-quick-btn">📢</button>
+            <button type="button" title="Ghim chú ý" onclick="insertSpecialSymbol('📌', 'postContent')" class="sym-quick-btn">📌</button>
+            <button type="button" title="Bàn tay chỉ dẫn" onclick="insertSpecialSymbol('👉', 'postContent')" class="sym-quick-btn">👉</button>
+            <button type="button" title="Hoa văn kim cương" onclick="insertSpecialSymbol('❖', 'postContent')" class="sym-quick-btn">❖</button>
+            <button type="button" title="Ngôi sao hoa văn" onclick="insertSpecialSymbol('★', 'postContent')" class="sym-quick-btn">★</button>
+
+            <button type="button" onclick="toggleSymbolPicker('postContentSymbolPicker')" style="height:25px; padding:0 8px; margin-left:auto; border:1px solid #f43f5e; background:#fff1f2; color:#e11d48; border-radius:4px; cursor:pointer; font-size:11.5px; font-weight:700; display:inline-flex; align-items:center; gap:3px;">
+              🎨 Kho hoa &amp; Biểu tượng đầy đủ ▾
+            </button>
+          </div>
+
+          <!-- BẢNG CHỌN TẤT CẢ BIỂU TƯỢNG PHÂN THEO NHÓM (ẨN / HIỆN KHI BẤM NÚT) -->
+          <div id="postContentSymbolPicker" style="display:none; margin-top:4px; padding:10px; background:#ffffff; border:1px solid #fda4af; border-radius:6px; box-shadow:0 4px 12px rgba(225,29,72,0.12); max-height:220px; overflow-y:auto;">
+            <div style="font-size:11px; font-weight:700; color:#be123c; margin-bottom:4px;">🌸 HOA LÁ &amp; THIÊN NHIÊN:</div>
+            <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px;">
+              <button type="button" onclick="insertSpecialSymbol('🌸', 'postContent')" class="sym-grid-btn">🌸 Hoa đào</button>
+              <button type="button" onclick="insertSpecialSymbol('🌺', 'postContent')" class="sym-grid-btn">🌺 Dâm bụt</button>
+              <button type="button" onclick="insertSpecialSymbol('🌻', 'postContent')" class="sym-grid-btn">🌻 Hướng dương</button>
+              <button type="button" onclick="insertSpecialSymbol('💐', 'postContent')" class="sym-grid-btn">💐 Bó hoa</button>
+              <button type="button" onclick="insertSpecialSymbol('🌹', 'postContent')" class="sym-grid-btn">🌹 Hoa hồng</button>
+              <button type="button" onclick="insertSpecialSymbol('🌷', 'postContent')" class="sym-grid-btn">🌷 Tulip</button>
+              <button type="button" onclick="insertSpecialSymbol('🌼', 'postContent')" class="sym-grid-btn">🌼 Hoa cúc</button>
+              <button type="button" onclick="insertSpecialSymbol('🍀', 'postContent')" class="sym-grid-btn">🍀 4 Lá</button>
+              <button type="button" onclick="insertSpecialSymbol('🌿', 'postContent')" class="sym-grid-btn">🌿 Nhánh lá</button>
+              <button type="button" onclick="insertSpecialSymbol('🌱', 'postContent')" class="sym-grid-btn">🌱 Mầm xanh</button>
+              <button type="button" onclick="insertSpecialSymbol('🌾', 'postContent')" class="sym-grid-btn">🌾 Bông lúa</button>
+              <button type="button" onclick="insertSpecialSymbol('🍁', 'postContent')" class="sym-grid-btn">🍁 Lá phong</button>
+              <button type="button" onclick="insertSpecialSymbol('🍃', 'postContent')" class="sym-grid-btn">🍃 Lá bay</button>
+              <button type="button" onclick="insertSpecialSymbol('🏵️', 'postContent')" class="sym-grid-btn">🏵️ Huân chương</button>
+              <button type="button" onclick="insertSpecialSymbol('🪴', 'postContent')" class="sym-grid-btn">🪴 Chậu cây</button>
+            </div>
+
+            <div style="font-size:11px; font-weight:700; color:#b45309; margin-bottom:4px;">😄 VUI NHỘN, CẢM XÚC &amp; KHEN THƯỞNG:</div>
+            <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px;">
+              <button type="button" onclick="insertSpecialSymbol('😊', 'postContent')" class="sym-grid-btn">😊 Cười tươi</button>
+              <button type="button" onclick="insertSpecialSymbol('🥰', 'postContent')" class="sym-grid-btn">🥰 Yêu thích</button>
+              <button type="button" onclick="insertSpecialSymbol('🎉', 'postContent')" class="sym-grid-btn">🎉 Pháo hoa</button>
+              <button type="button" onclick="insertSpecialSymbol('✨', 'postContent')" class="sym-grid-btn">✨ Lấp lánh</button>
+              <button type="button" onclick="insertSpecialSymbol('⭐', 'postContent')" class="sym-grid-btn">⭐ Ngôi sao</button>
+              <button type="button" onclick="insertSpecialSymbol('🌟', 'postContent')" class="sym-grid-btn">🌟 Tỏa sáng</button>
+              <button type="button" onclick="insertSpecialSymbol('🔥', 'postContent')" class="sym-grid-btn">🔥 Sôi nổi</button>
+              <button type="button" onclick="insertSpecialSymbol('👏', 'postContent')" class="sym-grid-btn">👏 Hoan hô</button>
+              <button type="button" onclick="insertSpecialSymbol('👍', 'postContent')" class="sym-grid-btn">👍 Tuyệt vời</button>
+              <button type="button" onclick="insertSpecialSymbol('❤️', 'postContent')" class="sym-grid-btn">❤️ Trái tim</button>
+              <button type="button" onclick="insertSpecialSymbol('💖', 'postContent')" class="sym-grid-btn">💖 Yêu thương</button>
+              <button type="button" onclick="insertSpecialSymbol('💯', 'postContent')" class="sym-grid-btn">💯 100 Điểm</button>
+              <button type="button" onclick="insertSpecialSymbol('🎯', 'postContent')" class="sym-grid-btn">🎯 Trúng đích</button>
+              <button type="button" onclick="insertSpecialSymbol('🏆', 'postContent')" class="sym-grid-btn">🏆 Cúp vàng</button>
+              <button type="button" onclick="insertSpecialSymbol('🥇', 'postContent')" class="sym-grid-btn">🥇 Giải Nhất</button>
+              <button type="button" onclick="insertSpecialSymbol('🎈', 'postContent')" class="sym-grid-btn">🎈 Khinh khí cầu</button>
+              <button type="button" onclick="insertSpecialSymbol('🥳', 'postContent')" class="sym-grid-btn">🥳 Chúc mừng</button>
+            </div>
+
+            <div style="font-size:11px; font-weight:700; color:#1d4ed8; margin-bottom:4px;">🏫 TRƯỜNG HỌC, HỌC TẬP &amp; TRI THỨC:</div>
+            <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px;">
+              <button type="button" onclick="insertSpecialSymbol('📚', 'postContent')" class="sym-grid-btn">📚 Sách vở</button>
+              <button type="button" onclick="insertSpecialSymbol('📖', 'postContent')" class="sym-grid-btn">📖 Đọc sách</button>
+              <button type="button" onclick="insertSpecialSymbol('🎓', 'postContent')" class="sym-grid-btn">🎓 Cử nhân</button>
+              <button type="button" onclick="insertSpecialSymbol('✏️', 'postContent')" class="sym-grid-btn">✏️ Bút chì</button>
+              <button type="button" onclick="insertSpecialSymbol('🖋️', 'postContent')" class="sym-grid-btn">🖋️ Bút máy</button>
+              <button type="button" onclick="insertSpecialSymbol('📝', 'postContent')" class="sym-grid-btn">📝 Ghi chép</button>
+              <button type="button" onclick="insertSpecialSymbol('🏫', 'postContent')" class="sym-grid-btn">🏫 Trường học</button>
+              <button type="button" onclick="insertSpecialSymbol('🎒', 'postContent')" class="sym-grid-btn">🎒 Cặp sách</button>
+              <button type="button" onclick="insertSpecialSymbol('📐', 'postContent')" class="sym-grid-btn">📐 Thước kẻ</button>
+              <button type="button" onclick="insertSpecialSymbol('🔔', 'postContent')" class="sym-grid-btn">🔔 Trống trường</button>
+              <button type="button" onclick="insertSpecialSymbol('👨‍🏫', 'postContent')" class="sym-grid-btn">👨‍🏫 Thầy giáo</button>
+              <button type="button" onclick="insertSpecialSymbol('👩‍🎓', 'postContent')" class="sym-grid-btn">👩‍🎓 Nữ sinh</button>
+              <button type="button" onclick="insertSpecialSymbol('💡', 'postContent')" class="sym-grid-btn">💡 Sáng tạo</button>
+            </div>
+
+            <div style="font-size:11px; font-weight:700; color:#047857; margin-bottom:4px;">🛡️ AN TOÀN, THÔNG BÁO &amp; CHỈ DẪN:</div>
+            <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px;">
+              <button type="button" onclick="insertSpecialSymbol('🛡️', 'postContent')" class="sym-grid-btn">🛡️ An toàn</button>
+              <button type="button" onclick="insertSpecialSymbol('📢', 'postContent')" class="sym-grid-btn">📢 Loa báo</button>
+              <button type="button" onclick="insertSpecialSymbol('📌', 'postContent')" class="sym-grid-btn">📌 Ghim tin</button>
+              <button type="button" onclick="insertSpecialSymbol('🔴', 'postContent')" class="sym-grid-btn">🔴 Nút đỏ</button>
+              <button type="button" onclick="insertSpecialSymbol('🟢', 'postContent')" class="sym-grid-btn">🟢 Nút xanh</button>
+              <button type="button" onclick="insertSpecialSymbol('⚡', 'postContent')" class="sym-grid-btn">⚡ Nóng hổi</button>
+              <button type="button" onclick="insertSpecialSymbol('🚨', 'postContent')" class="sym-grid-btn">🚨 Khẩn cấp</button>
+              <button type="button" onclick="insertSpecialSymbol('⚠️', 'postContent')" class="sym-grid-btn">⚠️ Lưu ý</button>
+              <button type="button" onclick="insertSpecialSymbol('✅', 'postContent')" class="sym-grid-btn">✅ Đạt chuẩn</button>
+              <button type="button" onclick="insertSpecialSymbol('👉', 'postContent')" class="sym-grid-btn">👉 Chỉ tay</button>
+              <button type="button" onclick="insertSpecialSymbol('➔', 'postContent')" class="sym-grid-btn">➔ Mũi tên</button>
+              <button type="button" onclick="insertSpecialSymbol('📍', 'postContent')" class="sym-grid-btn">📍 Địa điểm</button>
+            </div>
+
+            <div style="font-size:11px; font-weight:700; color:#475569; margin-bottom:4px;">❖ KÝ HIỆU &amp; HOA VĂN TRANG TRÍ:</div>
+            <div style="display:flex; flex-wrap:wrap; gap:4px;">
+              <button type="button" onclick="insertSpecialSymbol('❖', 'postContent')" class="sym-grid-btn">❖ Hoa thị</button>
+              <button type="button" onclick="insertSpecialSymbol('✦', 'postContent')" class="sym-grid-btn">✦ Ngôi sao 4 cánh</button>
+              <button type="button" onclick="insertSpecialSymbol('★', 'postContent')" class="sym-grid-btn">★ Sao đặc</button>
+              <button type="button" onclick="insertSpecialSymbol('✪', 'postContent')" class="sym-grid-btn">✪ Sao tròn</button>
+              <button type="button" onclick="insertSpecialSymbol('•', 'postContent')" class="sym-grid-btn">• Dấu chấm tròn</button>
+              <button type="button" onclick="insertSpecialSymbol('━━━━━', 'postContent')" class="sym-grid-btn">━━━━━ Thanh kẻ</button>
+              <button type="button" onclick="insertSpecialSymbol('─═☆', 'postContent')" class="sym-grid-btn">─═☆ Đuôi sao</button>
+              <button type="button" onclick="insertSpecialSymbol('«', 'postContent')" class="sym-grid-btn">« Ngoặc kép trái</button>
+              <button type="button" onclick="insertSpecialSymbol('»', 'postContent')" class="sym-grid-btn">» Ngoặc kép phải</button>
+              <button type="button" onclick="insertSpecialSymbol('👑', 'postContent')" class="sym-grid-btn">👑 Vương miện</button>
+              <button type="button" onclick="insertSpecialSymbol('💎', 'postContent')" class="sym-grid-btn">💎 Kim cương</button>
+            </div>
+          </div>
+        </div>
+          <textarea id="postContent" oninput="updateLivePostPreview('postContent')" onpaste="handleSmartImagePaste(event, 'admin')" placeholder="Nội dung tóm tắt chi tiết bài viết (sử dụng thanh công cụ phía trên để định dạng chữ, chèn hoa & biểu tượng cảm xúc; hỗ trợ bấm Ctrl + V để dán ảnh)..." rows="5" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-top:none; border-radius:0 0 7px 7px; font-size:13px; box-sizing:border-box; font-family:inherit;"></textarea>
+          <div id="postContentPreview" style="display:none; margin-top:8px; padding:12px 14px; background:#0f172a; color:#e2e8f0; border:1px solid #38bdf8; border-radius:6px; font-size:13.5px; line-height:1.65; white-space:pre-line; max-height:220px; overflow-y:auto;"></div>
           <div id="adminPastedImagesPreview" style="display:none; margin-top:6px; padding:8px; background:#f0fdf4; border:1px solid #86efac; border-radius:7px; flex-wrap:wrap; gap:8px; align-items:center;"></div>
         </div>
 
@@ -2885,26 +3319,69 @@ html, body {
 // OFFICIAL FALLBACK POSTS (CHỈ LẤY DỮ LIỆU CHÍNH THỨC CỦA NHÀ TRƯỜNG - ĐÃ DỌN SẠCH 100% BÀI DEMO MẪU)
 const DEFAULT_CAT05_POSTS = [
   {
-    id: 1795181797523,
-    title: "Lễ trao giải Hội thao Chào mừng kỷ niệm 44 năm Ngày Nhà Giáo Việt Nam (20/11/1982 - 20/11/2026)",
-    category: "05",
-    categoryName: "🏛️ Hoạt Động - Đảng - Đoàn Thể",
-    date: "20/11/2026",
-    content: "Kết quả Hội thao Chào mừng kỷ niệm 44 năm Ngày Nhà Giáo Việt Nam (20/11/1982 - 20/11/2026), Trường THCS Bán trú Canh Thuận đã xuất sắc nhận được GIẢI BA toàn đoàn; đây là một thành tích rất đáng ghi nhận về sự nỗ lực và nhiệt huyết của tập thể Nhà trường trong Hội thao năm nay.",
-    fileName: "z8511851004142_7242ac29134fd29efb905e8314e6e3bc.jpg",
-    fileUrl: "uploads/05_HoatDong_Dang_DoanThe/z8511851004142_7242ac29134fd29efb905e8314e6e3bc.jpg",
-    fileSize: "500 KB",
-    files: [
-      { name: "z8511851004142_7242ac29134fd29efb905e8314e6e3bc.jpg", url: "uploads/05_HoatDong_Dang_DoanThe/z8511851004142_7242ac29134fd29efb905e8314e6e3bc.jpg", size: "500 KB" },
-      { name: "z8511851011435_f60c4a8e0bcab1e55553bc62faab4ad4.jpg", url: "uploads/05_HoatDong_Dang_DoanThe/z8511851011435_f60c4a8e0bcab1e55553bc62faab4ad4.jpg", size: "453 KB" },
-      { name: "z8511851017999_7294dc629e43485183836c30fdcbe330.jpg", url: "uploads/05_HoatDong_Dang_DoanThe/z8511851017999_7294dc629e43485183836c30fdcbe330.jpg", size: "498 KB" },
-      { name: "z8511851023170_1d2bb1856d744212df1aecdcb3e60bd1.jpg", url: "uploads/05_HoatDong_Dang_DoanThe/z8511851023170_1d2bb1856d744212df1aecdcb3e60bd1.jpg", size: "491 KB" },
-      { name: "z8511851030353_8fe1304c1abb81139de6d3db3bb4e9e5.jpg", url: "uploads/05_HoatDong_Dang_DoanThe/z8511851030353_8fe1304c1abb81139de6d3db3bb4e9e5.jpg", size: "434 KB" },
-      { name: "z8511851034270_30e84ddaa3c066d21eeb81b437004401.jpg", url: "uploads/05_HoatDong_Dang_DoanThe/z8511851034270_30e84ddaa3c066d21eeb81b437004401.jpg", size: "453 KB" },
-      { name: "z8511851040729_05227fa711d4a2638e25007e42060b8a.jpg", url: "uploads/05_HoatDong_Dang_DoanThe/z8511851040729_05227fa711d4a2638e25007e42060b8a.jpg", size: "513 KB" }
-    ],
-    isImportant: true
-  },
+  "id": 1796001870920,
+  "title": "Tuyên truyền phòng, chống ma túy và xây dựng môi trường học đường an toàn năm 2026 cho học sinh Trường THCS Bán trú Canh Thuận",
+  "category": "05",
+  "categoryName": "🏛️ Hoạt Động - Đảng - Đoàn Thể",
+  "date": "30/11/2026",
+  "content": "Sáng ngày 30/11/2026, Trường THCS Bán trú Canh Thuận đã phối hợp cùng Công an xã Vân Canh tổ chức buổi Tuyên truyền phòng, chống ma túy cho học sinh năm 2026. Tại buổi tuyên truyền, các đồng chí cán bộ Công an xã Vân Canh đã phổ biến sinh động, dễ hiểu về các loại ma túy mới, ma túy 'núp bóng' đồ ăn, thức uống, thuốc lá điện tử đang có nguy cơ xâm nhập học đường; phân tích những tác hại khôn lường của ma túy đối với sức khỏe, tương lai của học sinh và an ninh trật tự địa phương. Buổi sinh hoạt diễn ra trong không khí sôi nổi với phần giao lưu hỏi – đáp kiến thức thực tế. Các em học sinh (đặc biệt là học sinh bán trú người đồng bào Ba Na) đã tích cực tương tác, tự tin chia sẻ hiểu biết và cùng thể hiện quyết tâm: 'Nói không với ma túy – Chung tay xây dựng mái trường Canh Thuận bình yên, an toàn, thân thiện và phát triển'.",
+  "fileName": "1796002851609_6299096236586213171_g9109049020169434416_48949950ca3c9a037db70b8350cf3b71.jpg",
+  "fileUrl": "Hinh anh/Tuyen truyen/1796002851609_6299096236586213171_g9109049020169434416_48949950ca3c9a037db70b8350cf3b71.jpg",
+  "fileSize": "928 KB",
+  "files": [
+    {
+      "name": "1796001870920_4727218871153195459_g9109049020169434416_d378b50346dd5a50838bbb451c4d8923.jpg",
+      "url": "Hinh anh/Tuyen truyen/1796001870920_4727218871153195459_g9109049020169434416_d378b50346dd5a50838bbb451c4d8923.jpg",
+      "size": "1.1 MB"
+    },
+    {
+      "name": "1796001870942_4727218871153195459_g9109049020169434416_03b034b091b007cf29828320016cd929.jpg",
+      "url": "Hinh anh/Tuyen truyen/1796001870942_4727218871153195459_g9109049020169434416_03b034b091b007cf29828320016cd929.jpg",
+      "size": "1.2 MB"
+    },
+    {
+      "name": "1796001870957_4727218871153195459_g9109049020169434416_65e3a971c8c3daf99f9b1482403606e5.jpg",
+      "url": "Hinh anh/Tuyen truyen/1796001870957_4727218871153195459_g9109049020169434416_65e3a971c8c3daf99f9b1482403606e5.jpg",
+      "size": "1.1 MB"
+    },
+    {
+      "name": "1796001870970_4727218871153195459_g9109049020169434416_a98113a40115ff98773cb2a4330e1044.jpg",
+      "url": "Hinh anh/Tuyen truyen/1796001870970_4727218871153195459_g9109049020169434416_a98113a40115ff98773cb2a4330e1044.jpg",
+      "size": "1.0 MB"
+    },
+    {
+      "name": "1796001870981_4727218871153195459_g9109049020169434416_cdf1195d7a51ab1082090c1c939a227a.jpg",
+      "url": "Hinh anh/Tuyen truyen/1796001870981_4727218871153195459_g9109049020169434416_cdf1195d7a51ab1082090c1c939a227a.jpg",
+      "size": "1.1 MB"
+    },
+    {
+      "name": "1796001870991_4727218871153195459_g9109049020169434416_9971b70507f6e135ccacb3da85f6b080.jpg",
+      "url": "Hinh anh/Tuyen truyen/1796001870991_4727218871153195459_g9109049020169434416_9971b70507f6e135ccacb3da85f6b080.jpg",
+      "size": "1.1 MB"
+    },
+    {
+      "name": "1796001870999_4727218871153195459_g9109049020169434416_ed106208ea17115d6af7fb03f208f53c.jpg",
+      "url": "Hinh anh/Tuyen truyen/1796001870999_4727218871153195459_g9109049020169434416_ed106208ea17115d6af7fb03f208f53c.jpg",
+      "size": "1.1 MB"
+    },
+    {
+      "name": "1796002759371_4727218871153195459_g9109049020169434416_31d2ff1eb69fdc6c8314fac363be9e7d.jpg",
+      "url": "Hinh anh/Tuyen truyen/1796002759371_4727218871153195459_g9109049020169434416_31d2ff1eb69fdc6c8314fac363be9e7d.jpg",
+      "size": "1.0 MB"
+    },
+    {
+      "name": "1796002851609_6299096236586213171_g9109049020169434416_48949950ca3c9a037db70b8350cf3b71.jpg",
+      "url": "Hinh anh/Tuyen truyen/1796002851609_6299096236586213171_g9109049020169434416_48949950ca3c9a037db70b8350cf3b71.jpg",
+      "size": "928 KB"
+    },
+    {
+      "name": "1796002851631_6299096236586213171_g9109049020169434416_c827c86f3857bfbdb89e27246c3fcddd.jpg",
+      "url": "Hinh anh/Tuyen truyen/1796002851631_6299096236586213171_g9109049020169434416_c827c86f3857bfbdb89e27246c3fcddd.jpg",
+      "size": "1.1 MB"
+    }
+  ],
+  "isImportant": true
+},
   {
     id: 1795181484965,
     title: "Tập thể CBGVNV Trường THCS Bán trú Canh Thuận tham gia Giao lưu với các Trường học trên địa bàn xã và Hội thao Chào mừng kỷ niệm 44 năm Ngày Nhà Giáo Việt Nam (20/11/1982 - 20/11/2026)",
@@ -2959,10 +3436,7 @@ function getCategoryUploadFolder(cat) {
 function resolveMediaUrl(url) {
   if (!url) return '';
   if (/^(https?:|data:|blob:)/i.test(url)) return url;
-  // Dùng encodeURI để giữ nguyên dấu '/' của thư mục con uploads/01..05/
-  if (window.location.protocol === 'file:') {
-    return `https://raw.githubusercontent.com/thcsbtcanhthuan/thcsbtcanhthuan.github.io/main/${encodeURI(url)}`;
-  }
+  // Ưu tiên đường dẫn tương đối để mở trực tiếp file:// trên máy tính (nếu lỗi fallback sẽ tự tải từ GitHub)
   return encodeURI(url);
 }
 function getGithubRawFallback(pathOrName) {
@@ -3118,7 +3592,8 @@ function getAllPosts() {
     const hiddenIds = getHiddenDefaultIds().map(String);
     const customIds = new Set(custom.map(c => String(c.id)));
     const visibleDefaults = DEFAULT_CAT05_POSTS.filter(d => !hiddenIds.includes(String(d.id)) && !customIds.has(String(d.id)));
-    return [...custom, ...visibleDefaults];
+    const all = [...custom, ...visibleDefaults];
+    return all.sort((a,b) => (Number(b.id) || 0) - (Number(a.id) || 0));
   } catch(e) {
     return DEFAULT_CAT05_POSTS;
   }
@@ -3311,13 +3786,11 @@ async function sendPostToFacebookWebhook(postObj) {
   if (!webhookUrl) return { ok: false, reason: 'no_webhook' };
 
   const files = getPostFiles(postObj);
-  const firstImg = files.find(f => isImageFile(f.name, f.url));
-  let publicImageUrl = 'https://raw.githubusercontent.com/thcsbtcanhthuan/thcsbtcanhthuan.github.io/main/BANNER_THCS_CANH_THUAN.jpg';
-  if (firstImg && firstImg.url && !firstImg.url.startsWith('data:')) {
-    publicImageUrl = getGithubRawFallback(firstImg.url);
-  }
+  const allImgs = files.filter(f => isImageFile(f.name, f.url) && f.url && !f.url.startsWith('data:'));
+  const allImageUrls = allImgs.map(f => getGithubRawFallback(f.url));
+  const publicImageUrl = allImageUrls[0] || 'https://raw.githubusercontent.com/thcsbtcanhthuan/thcsbtcanhthuan.github.io/main/BANNER_THCS_CANH_THUAN.jpg';
 
-  const fullMessage = `${postObj.categoryName || '🏛️ HOẠT ĐỘNG - ĐẢNG - ĐOÀN THỂ'}\n📢 ${(postObj.title || '').toUpperCase()}\n\n${postObj.content || ''}\n\n👉 Xem chi tiết & tài liệu đính kèm tại Cổng thông tin điện tử nhà trường:\nhttps://thcsbtcanhthuan.github.io/\n\n#THCSBanTruCanhThuan #VanCanh #GiaLai`.trim();
+  const fullMessage = `${postObj.categoryName || '🏛️ HOẠT ĐỘNG - ĐẢNG - ĐOÀN THỂ'}\n📢 ${(postObj.title || '').toUpperCase()}\n\n${postObj.content || ''}\n\n👉 Xem chi tiết & toàn bộ ${allImageUrls.length > 1 ? allImageUrls.length + ' ảnh/' : ''}tài liệu đính kèm tại Cổng thông tin điện tử nhà trường:\nhttps://thcsbtcanhthuan.github.io/\n\n#THCSBanTruCanhThuan #VanCanh #GiaLai`.trim();
 
   const payload = {
     title: postObj.title || '',
@@ -3326,6 +3799,8 @@ async function sendPostToFacebookWebhook(postObj) {
     categoryName: postObj.categoryName || '🏛️ Hoạt Động - Đảng - Đoàn Thể',
     date: postObj.date || new Date().toLocaleDateString('vi-VN'),
     imageUrl: publicImageUrl,
+    imageUrls: allImageUrls.length ? allImageUrls : [publicImageUrl],
+    imageCount: allImageUrls.length,
     hasImage: Boolean(publicImageUrl),
     postUrl: 'https://thcsbtcanhthuan.github.io/',
     fullMessage: fullMessage
@@ -3775,8 +4250,9 @@ async function syncDatabaseToGitHub(commitMsg) {
       fileUrl: (p.fileUrl && p.fileUrl.startsWith('data:')) ? '' : p.fileUrl,
       files: Array.isArray(p.files) ? p.files.filter(f => f.url && !f.url.startsWith('data:')) : []
     }));
+    const nowIso = new Date().toISOString();
     const dbPayload = {
-      updatedAt: new Date().toISOString(),
+      updatedAt: nowIso,
       siteLocked: localStorage.getItem('canhthuan_site_locked') === '1',
       siteLockMessage: localStorage.getItem('canhthuan_site_lock_msg') || '',
       schoolStats: getSchoolStatsData(),
@@ -3787,7 +4263,11 @@ async function syncDatabaseToGitHub(commitMsg) {
       posts: cleanPosts
     };
     const jsonStr = JSON.stringify(dbPayload, null, 2);
-    return await pushToGitHubApi('data.json', utf8ToBase64(jsonStr), commitMsg || 'Cập nhật dữ liệu website (data.json)');
+    const pushed = await pushToGitHubApi('data.json', utf8ToBase64(jsonStr), commitMsg || 'Cập nhật dữ liệu website (data.json)');
+    if (pushed) {
+      localStorage.setItem('canhthuan_last_sync_iso', nowIso);
+    }
+    return pushed;
   } catch (e) {
     console.error('Sync data.json error:', e);
     return false;
@@ -3796,10 +4276,36 @@ async function syncDatabaseToGitHub(commitMsg) {
 
 async function loadCloudDatabaseFromGitHub() {
   try {
-    const rawUrl = `https://raw.githubusercontent.com/thcsbtcanhthuan/thcsbtcanhthuan.github.io/main/data.json?t=${Date.now()}`;
-    const res = await fetch(rawUrl);
-    if (!res.ok) return false;
-    const db = await res.json();
+    let db = null;
+    const token = getGhToken();
+    // 1. Nếu có GitHub Token (máy Admin), ưu tiên đọc trực tiếp qua GitHub Contents API (0 giây độ trễ CDN)
+    if (token) {
+      try {
+        const apiRes = await fetch(`https://api.github.com/repos/thcsbtcanhthuan/thcsbtcanhthuan.github.io/contents/data.json?ref=main&t=${Date.now()}`, {
+          headers: { 'Authorization': `token ${token}`, 'Accept': 'application/vnd.github.v3+json' },
+          cache: 'no-store'
+        });
+        if (apiRes.ok) {
+          const meta = await apiRes.json();
+          if (meta && meta.content) {
+            const decoded = decodeURIComponent(escape(atob(meta.content.replace(/\s+/g, ''))));
+            db = JSON.parse(decoded);
+          }
+        }
+      } catch (_) {}
+    }
+    // 2. Fallback cho khách truy cập công khai: đọc data.json với cache: no-store
+    if (!db) {
+      const rawUrl = `https://raw.githubusercontent.com/thcsbtcanhthuan/thcsbtcanhthuan.github.io/main/data.json?t=${Date.now()}`;
+      const res = await fetch(rawUrl, { cache: 'no-store' });
+      if (!res.ok) return false;
+      db = await res.json();
+    }
+    // 3. Chống ghi đè ngược dữ liệu cũ từ CDN cache nếu máy vừa đồng bộ bài mới hơn
+    const lastLocalIso = localStorage.getItem('canhthuan_last_sync_iso') || '';
+    if (lastLocalIso && db.updatedAt && new Date(db.updatedAt).getTime() < new Date(lastLocalIso).getTime()) {
+      return false;
+    }
     if (Array.isArray(db.posts)) {
       localStorage.setItem('canhthuan_posts_v2', JSON.stringify(db.posts));
     }
@@ -7321,6 +7827,131 @@ function clearEditorImage() {
   _showEditorImagePreview();
 }
 
+
+// ==================== BỘ CÔNG CỤ ĐỊNH DẠNG VĂN BẢN & CHÈN BIỂU TƯỢNG (HOA, VUI NHỘN, KÝ HIỆU) ====================
+function formatPostText(action, targetId = 'postContent') {
+  const el = document.getElementById(targetId);
+  if (!el) return;
+  const start = el.selectionStart;
+  const end = el.selectionEnd;
+  const val = el.value;
+  const selText = val.substring(start, end);
+  let replacement = '';
+  let cursorOffset = 0;
+
+  switch (action) {
+    case 'bold':
+      replacement = selText ? `<b>${selText}</b>` : `<b>in đậm</b>`;
+      cursorOffset = selText ? replacement.length : 3;
+      break;
+    case 'italic':
+      replacement = selText ? `<i>${selText}</i>` : `<i>in nghiêng</i>`;
+      cursorOffset = selText ? replacement.length : 3;
+      break;
+    case 'underline':
+      replacement = selText ? `<u>${selText}</u>` : `<u>gạch chân</u>`;
+      cursorOffset = selText ? replacement.length : 3;
+      break;
+    case 'highlight':
+      replacement = selText ? `<mark style="background:#fef08a; color:#854d0e; padding:1px 5px; border-radius:3px;">${selText}</mark>` : `<mark style="background:#fef08a; color:#854d0e; padding:1px 5px; border-radius:3px;">nổi bật</mark>`;
+      cursorOffset = replacement.length;
+      break;
+    case 'red':
+      replacement = selText ? `<span style="color:#ef4444; font-weight:bold;">${selText}</span>` : `<span style="color:#ef4444; font-weight:bold;">chữ đỏ</span>`;
+      cursorOffset = replacement.length;
+      break;
+    case 'blue':
+      replacement = selText ? `<span style="color:#38bdf8; font-weight:bold;">${selText}</span>` : `<span style="color:#38bdf8; font-weight:bold;">chữ xanh</span>`;
+      cursorOffset = replacement.length;
+      break;
+    case 'green':
+      replacement = selText ? `<span style="color:#4ade80; font-weight:bold;">${selText}</span>` : `<span style="color:#4ade80; font-weight:bold;">chữ xanh lá</span>`;
+      cursorOffset = replacement.length;
+      break;
+    case 'yellow':
+      replacement = selText ? `<span style="color:#facc15; font-weight:bold;">${selText}</span>` : `<span style="color:#facc15; font-weight:bold;">chữ vàng</span>`;
+      cursorOffset = replacement.length;
+      break;
+    case 'h4':
+      replacement = selText ? `\n<h4 style="color:#60a5fa; margin:12px 0 6px 0; font-size:15px; font-weight:700;">${selText}</h4>\n` : `\n<h4 style="color:#60a5fa; margin:12px 0 6px 0; font-size:15px; font-weight:700;">Tiêu đề phụ</h4>\n`;
+      cursorOffset = replacement.length;
+      break;
+    case 'bullet':
+      replacement = `\n• ${selText || 'Nội dung mục danh sách'}`;
+      cursorOffset = replacement.length;
+      break;
+    case 'quote':
+      replacement = selText ? `\n<blockquote style="border-left:4px solid #3b82f6; padding-left:12px; margin:10px 0; color:#93c5fd; font-style:italic;">${selText}</blockquote>\n` : `\n<blockquote style="border-left:4px solid #3b82f6; padding-left:12px; margin:10px 0; color:#93c5fd; font-style:italic;">Đoạn trích dẫn nổi bật...</blockquote>\n`;
+      cursorOffset = replacement.length;
+      break;
+    case 'hr':
+      replacement = `\n<hr style="border:none; border-top:1px dashed #64748b; margin:14px 0;">\n`;
+      cursorOffset = replacement.length;
+      break;
+    default:
+      break;
+  }
+
+  el.value = val.substring(0, start) + replacement + val.substring(end);
+  el.focus();
+  el.setSelectionRange(start + cursorOffset, start + cursorOffset);
+  updateLivePostPreview(targetId);
+}
+
+function insertSpecialSymbol(symbol, targetId = 'postContent') {
+  const el = document.getElementById(targetId);
+  if (!el) return;
+  const start = el.selectionStart;
+  const end = el.selectionEnd;
+  const val = el.value;
+
+  el.value = val.substring(0, start) + symbol + val.substring(end);
+  el.focus();
+  const nextPos = start + symbol.length;
+  el.setSelectionRange(nextPos, nextPos);
+  updateLivePostPreview(targetId);
+}
+
+function toggleSymbolPicker(pickerId) {
+  const p = document.getElementById(pickerId);
+  if (!p) return;
+  p.style.display = p.style.display === 'none' ? 'block' : 'none';
+}
+
+function updateLivePostPreview(targetId = 'postContent') {
+  const previewBox = document.getElementById(targetId + 'Preview');
+  const el = document.getElementById(targetId);
+  if (!previewBox || !el) return;
+  if (!previewBox.classList.contains('active')) return;
+  previewBox.innerHTML = el.value || '<span style="color:#94a3b8; font-style:italic;">(Nội dung xem trước sẽ hiển thị tại đây...)</span>';
+}
+
+function toggleLivePostPreview(targetId = 'postContent') {
+  const previewBox = document.getElementById(targetId + 'Preview');
+  const btn = document.getElementById(targetId + 'PreviewBtn');
+  const el = document.getElementById(targetId);
+  if (!previewBox || !el) return;
+
+  if (previewBox.style.display === 'none') {
+    previewBox.style.display = 'block';
+    previewBox.classList.add('active');
+    if (btn) {
+      btn.style.background = '#dbeafe';
+      btn.style.color = '#1e40af';
+      btn.innerHTML = '👁️ Đóng xem trước';
+    }
+    updateLivePostPreview(targetId);
+  } else {
+    previewBox.style.display = 'none';
+    previewBox.classList.remove('active');
+    if (btn) {
+      btn.style.background = '#eff6ff';
+      btn.style.color = '#1d4ed8';
+      btn.innerHTML = '👁️ Xem trước bài đăng';
+    }
+  }
+}
+
 // Hỗ trợ Ctrl + V dán ảnh trực tiếp từ Facebook / Zalo / Chụp màn hình vào khung nội dung (Cả Hiệu trưởng lẫn CTV)!
 async function handleSmartImagePaste(evt, mode) {
   const items = evt.clipboardData && evt.clipboardData.items;
@@ -7509,9 +8140,10 @@ async function saveAdminDraftToPendingQueue() {
   const sourceUrl = (document.getElementById('admImportUrl')?.value || '').trim();
   if (!title || !content) return alert('⚠️ Vui lòng nhập (hoặc trích xuất) Tiêu đề và Nội dung trước khi lưu vào Hộp Chờ Duyệt!');
 
-  const firstImg = (typeof currentAttachedFiles !== 'undefined' && Array.isArray(currentAttachedFiles))
-    ? currentAttachedFiles.find(f => f && f.dataUrl && String(f.dataUrl).startsWith('data:image/'))
-    : null;
+  const allImgs = (typeof currentAttachedFiles !== 'undefined' && Array.isArray(currentAttachedFiles))
+    ? currentAttachedFiles.filter(f => f && f.dataUrl && String(f.dataUrl).startsWith('data:image/')).slice(0, 4)
+    : [];
+  const firstImg = allImgs[0] || null;
   const pid = 'pnd_' + Date.now();
   const payload = {
     id: pid,
@@ -7529,7 +8161,8 @@ async function saveAdminDraftToPendingQueue() {
     createdAt: _nowVnStr(),
     reviewNote: '',
     imageName: firstImg ? firstImg.name : '',
-    imageDataUrl: firstImg ? firstImg.dataUrl : ''
+    imageDataUrl: firstImg ? firstImg.dataUrl : '',
+    imagesJson: allImgs.length > 1 ? JSON.stringify(allImgs.map(x => ({ name: x.name, dataUrl: x.dataUrl }))) : ''
   };
   const ok = await _webFsPatch('web_pending_posts', pid, payload);
   if (ok) {
@@ -7632,14 +8265,23 @@ async function approvePendingPost(pid, alsoPostFacebook) {
   const catName = item.categoryName || '🏛️ 05. Hoạt Động - Đảng - Đoàn Thể';
   const uploadedFiles = [];
 
-  // 1. Nếu bài chờ duyệt có ảnh -> đẩy thẳng lên uploads/<cat>/ của GitHub Pages!
-  if (item.imageDataUrl && item.imageDataUrl.startsWith('data:')) {
-    const safeName = `${Date.now()}_${(item.imageName || 'anh_ctv.jpg').replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+  // 1. Nếu bài chờ duyệt có 1 hoặc nhiều ảnh -> đẩy toàn bộ lên uploads/<cat>/ của GitHub Pages!
+  let pendingImgs = [];
+  if (item.imagesJson) {
+    try { pendingImgs = JSON.parse(item.imagesJson) || []; } catch (_) {}
+  }
+  if (!pendingImgs.length && item.imageDataUrl && item.imageDataUrl.startsWith('data:')) {
+    pendingImgs = [{ name: item.imageName || 'anh_ctv.jpg', dataUrl: item.imageDataUrl }];
+  }
+  for (let i = 0; i < pendingImgs.length; i++) {
+    const imgObj = pendingImgs[i];
+    if (!imgObj || !imgObj.dataUrl || !String(imgObj.dataUrl).startsWith('data:')) continue;
+    const safeName = `${Date.now()}_${i + 1}_${(imgObj.name || 'anh_ctv.jpg').replace(/[^a-zA-Z0-9._-]/g, '_')}`;
     const repoPath = `uploads/${cat}/${safeName}`;
-    const rawB64 = item.imageDataUrl.split(',')[1] || '';
-    let finalUrl = item.imageDataUrl;
+    const rawB64 = String(imgObj.dataUrl).split(',')[1] || '';
+    let finalUrl = imgObj.dataUrl;
     if (token && rawB64) {
-      const okUp = await pushToGitHubApi(repoPath, rawB64, `Duyệt & đăng ảnh từ bài chờ duyệt: ${item.title}`);
+      const okUp = await pushToGitHubApi(repoPath, rawB64, `Duyệt & đăng ảnh ${i + 1} từ bài chờ duyệt: ${item.title}`);
       if (okUp) finalUrl = repoPath;
     }
     uploadedFiles.push({ name: safeName, url: finalUrl, size: 'Ảnh bài viết' });
@@ -7676,8 +8318,8 @@ async function approvePendingPost(pid, alsoPostFacebook) {
     fbOk = fbRes.ok;
   }
 
-  // 4. Đánh dấu đã duyệt trên Firebase & XÓA imageDataUrl nặng khỏi Firebase để không bao giờ phình dung lượng!
-  const archivedItem = { ...item, status: 'approved', approvedAt: _nowVnStr(), imageDataUrl: '' };
+  // 4. Đánh dấu đã duyệt trên Firebase & XÓA imageDataUrl + imagesJson nặng khỏi Firebase để không bao giờ phình dung lượng!
+  const archivedItem = { ...item, status: 'approved', approvedAt: _nowVnStr(), imageDataUrl: '', imagesJson: '' };
   await _webFsPatch('web_pending_posts', pid, archivedItem);
 
   // 5. Cập nhật lại giao diện trang chủ ngay lập tức
