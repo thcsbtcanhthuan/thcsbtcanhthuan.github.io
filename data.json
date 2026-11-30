@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T07:33:26.879Z",
+  "updatedAt": "2026-11-30T08:30:09.743Z",
   "siteLocked": false,
   "siteLockMessage": "Cổng thông tin điện tử nhà trường đang tạm khóa để bảo trì & kiểm duyệt định kỳ. Quý Thầy Cô, Phụ huynh và Học sinh vui lòng quay lại sau!",
   "schoolStats": {
@@ -195,7 +195,9 @@
     }
   ],
   "pinnedNoticeId": "1795181797523",
-  "hiddenDefaultIds": [],
+  "hiddenDefaultIds": [
+    "1796001870920"
+  ],
   "posts": [
     {
       "id": 1796024006869,
