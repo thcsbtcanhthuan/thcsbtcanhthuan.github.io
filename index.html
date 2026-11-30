@@ -1206,10 +1206,11 @@ body {
   background: rgba(15, 23, 42, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-md);
-  padding: 14px 14px 10px;
+  padding: 12px 14px 10px;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  height: 485px;
+  min-height: 485px;
   box-sizing: border-box;
 }
 .sidebar-header {
@@ -1217,16 +1218,17 @@ body {
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding-bottom: 10px;
-  margin-bottom: 10px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
   font-size: 12.5px;
   font-weight: 700;
   color: #fb923c;
   letter-spacing: 0.5px;
+  flex-shrink: 0;
 }
 .showcase-news-list {
-  flex: 1 1 0%;
-  min-height: 0;
+  height: 405px;
+  max-height: 405px;
   overflow-y: auto;
   padding-right: 4px;
 }
@@ -1272,8 +1274,8 @@ body {
 
 /* H2: HỘP 10 THÔNG BÁO QUAN TRỌNG TỰ CHẠY LƯỚT LÊN & CHO PHÉP CUỘN CHUỘT */
 .vertical-news-ticker-container {
-  flex: 1 1 0%;
-  min-height: 0;
+  height: 405px;
+  max-height: 405px;
   overflow-y: auto;
   position: relative;
   background: rgba(15, 23, 42, 0.4);
@@ -1427,7 +1429,10 @@ body {
 @media (max-width: 768px) {
   .showcase-container { grid-template-columns: 1fr !important; }
   .showcase-slider-wrapper { grid-column: span 1; }
-  .showcase-sidebar { min-height: 340px !important; height: 340px !important; }
+  .showcase-slider-wrapper { min-height: 380px !important; }
+  .showcase-sidebar { min-height: 360px !important; height: 360px !important; }
+  .showcase-news-list { height: 280px !important; max-height: 280px !important; }
+  .vertical-news-ticker-container { height: 280px !important; max-height: 280px !important; }
 }
 .showcase-slider-wrapper {
   padding: 16px 18px !important;
@@ -1446,24 +1451,27 @@ body {
   line-height: 1.55 !important;
   margin-bottom: 10px !important;
 }
+.showcase-slider-wrapper {
+  padding: 18px 20px !important;
+  min-height: 485px !important;
+}
 .showcase-sidebar {
-  padding: 12px 12px 10px !important;
+  padding: 12px 14px 10px !important;
   display: flex !important;
   flex-direction: column !important;
-  height: 100% !important;
+  height: 485px !important;
+  min-height: 485px !important;
   box-sizing: border-box !important;
 }
 .sidebar-header {
   padding-bottom: 6px !important;
   margin-bottom: 8px !important;
-  font-size: 11.5px !important;
+  font-size: 12px !important;
   flex-shrink: 0 !important;
 }
 .showcase-news-list {
-  flex: 1 1 0% !important;
-  min-height: 0 !important;
-  height: 100% !important;
-  max-height: none !important;
+  height: 405px !important;
+  max-height: 405px !important;
   overflow-y: auto !important;
   padding-right: 4px !important;
 }
@@ -1480,10 +1488,8 @@ body {
   margin-top: 2px !important;
 }
 .vertical-news-ticker-container {
-  flex: 1 1 0% !important;
-  min-height: 0 !important;
-  height: 100% !important;
-  max-height: none !important;
+  height: 405px !important;
+  max-height: 405px !important;
   padding: 6px 8px !important;
   overflow-y: auto !important;
 }
@@ -3326,57 +3332,57 @@ const DEFAULT_CAT05_POSTS = [
   "date": "30/11/2026",
   "content": "Sáng ngày 30/11/2026, Trường THCS Bán trú Canh Thuận đã phối hợp cùng Công an xã Vân Canh tổ chức buổi Tuyên truyền phòng, chống ma túy cho học sinh năm 2026. Tại buổi tuyên truyền, các đồng chí cán bộ Công an xã Vân Canh đã phổ biến sinh động, dễ hiểu về các loại ma túy mới, ma túy 'núp bóng' đồ ăn, thức uống, thuốc lá điện tử đang có nguy cơ xâm nhập học đường; phân tích những tác hại khôn lường của ma túy đối với sức khỏe, tương lai của học sinh và an ninh trật tự địa phương. Buổi sinh hoạt diễn ra trong không khí sôi nổi với phần giao lưu hỏi – đáp kiến thức thực tế. Các em học sinh (đặc biệt là học sinh bán trú người đồng bào Ba Na) đã tích cực tương tác, tự tin chia sẻ hiểu biết và cùng thể hiện quyết tâm: 'Nói không với ma túy – Chung tay xây dựng mái trường Canh Thuận bình yên, an toàn, thân thiện và phát triển'.",
   "fileName": "1796002851609_6299096236586213171_g9109049020169434416_48949950ca3c9a037db70b8350cf3b71.jpg",
-  "fileUrl": "Hinh anh/Tuyen truyen/1796002851609_6299096236586213171_g9109049020169434416_48949950ca3c9a037db70b8350cf3b71.jpg",
+  "fileUrl": "uploads/05_HoatDong_Dang_DoanThe/1796002851609_6299096236586213171_g9109049020169434416_48949950ca3c9a037db70b8350cf3b71.jpg",
   "fileSize": "928 KB",
   "files": [
     {
       "name": "1796001870920_4727218871153195459_g9109049020169434416_d378b50346dd5a50838bbb451c4d8923.jpg",
-      "url": "Hinh anh/Tuyen truyen/1796001870920_4727218871153195459_g9109049020169434416_d378b50346dd5a50838bbb451c4d8923.jpg",
+      "url": "uploads/05_HoatDong_Dang_DoanThe/1796001870920_4727218871153195459_g9109049020169434416_d378b50346dd5a50838bbb451c4d8923.jpg",
       "size": "1.1 MB"
     },
     {
       "name": "1796001870942_4727218871153195459_g9109049020169434416_03b034b091b007cf29828320016cd929.jpg",
-      "url": "Hinh anh/Tuyen truyen/1796001870942_4727218871153195459_g9109049020169434416_03b034b091b007cf29828320016cd929.jpg",
+      "url": "uploads/05_HoatDong_Dang_DoanThe/1796001870942_4727218871153195459_g9109049020169434416_03b034b091b007cf29828320016cd929.jpg",
       "size": "1.2 MB"
     },
     {
       "name": "1796001870957_4727218871153195459_g9109049020169434416_65e3a971c8c3daf99f9b1482403606e5.jpg",
-      "url": "Hinh anh/Tuyen truyen/1796001870957_4727218871153195459_g9109049020169434416_65e3a971c8c3daf99f9b1482403606e5.jpg",
+      "url": "uploads/05_HoatDong_Dang_DoanThe/1796001870957_4727218871153195459_g9109049020169434416_65e3a971c8c3daf99f9b1482403606e5.jpg",
       "size": "1.1 MB"
     },
     {
       "name": "1796001870970_4727218871153195459_g9109049020169434416_a98113a40115ff98773cb2a4330e1044.jpg",
-      "url": "Hinh anh/Tuyen truyen/1796001870970_4727218871153195459_g9109049020169434416_a98113a40115ff98773cb2a4330e1044.jpg",
+      "url": "uploads/05_HoatDong_Dang_DoanThe/1796001870970_4727218871153195459_g9109049020169434416_a98113a40115ff98773cb2a4330e1044.jpg",
       "size": "1.0 MB"
     },
     {
       "name": "1796001870981_4727218871153195459_g9109049020169434416_cdf1195d7a51ab1082090c1c939a227a.jpg",
-      "url": "Hinh anh/Tuyen truyen/1796001870981_4727218871153195459_g9109049020169434416_cdf1195d7a51ab1082090c1c939a227a.jpg",
+      "url": "uploads/05_HoatDong_Dang_DoanThe/1796001870981_4727218871153195459_g9109049020169434416_cdf1195d7a51ab1082090c1c939a227a.jpg",
       "size": "1.1 MB"
     },
     {
       "name": "1796001870991_4727218871153195459_g9109049020169434416_9971b70507f6e135ccacb3da85f6b080.jpg",
-      "url": "Hinh anh/Tuyen truyen/1796001870991_4727218871153195459_g9109049020169434416_9971b70507f6e135ccacb3da85f6b080.jpg",
+      "url": "uploads/05_HoatDong_Dang_DoanThe/1796001870991_4727218871153195459_g9109049020169434416_9971b70507f6e135ccacb3da85f6b080.jpg",
       "size": "1.1 MB"
     },
     {
       "name": "1796001870999_4727218871153195459_g9109049020169434416_ed106208ea17115d6af7fb03f208f53c.jpg",
-      "url": "Hinh anh/Tuyen truyen/1796001870999_4727218871153195459_g9109049020169434416_ed106208ea17115d6af7fb03f208f53c.jpg",
+      "url": "uploads/05_HoatDong_Dang_DoanThe/1796001870999_4727218871153195459_g9109049020169434416_ed106208ea17115d6af7fb03f208f53c.jpg",
       "size": "1.1 MB"
     },
     {
       "name": "1796002759371_4727218871153195459_g9109049020169434416_31d2ff1eb69fdc6c8314fac363be9e7d.jpg",
-      "url": "Hinh anh/Tuyen truyen/1796002759371_4727218871153195459_g9109049020169434416_31d2ff1eb69fdc6c8314fac363be9e7d.jpg",
+      "url": "uploads/05_HoatDong_Dang_DoanThe/1796002759371_4727218871153195459_g9109049020169434416_31d2ff1eb69fdc6c8314fac363be9e7d.jpg",
       "size": "1.0 MB"
     },
     {
       "name": "1796002851609_6299096236586213171_g9109049020169434416_48949950ca3c9a037db70b8350cf3b71.jpg",
-      "url": "Hinh anh/Tuyen truyen/1796002851609_6299096236586213171_g9109049020169434416_48949950ca3c9a037db70b8350cf3b71.jpg",
+      "url": "uploads/05_HoatDong_Dang_DoanThe/1796002851609_6299096236586213171_g9109049020169434416_48949950ca3c9a037db70b8350cf3b71.jpg",
       "size": "928 KB"
     },
     {
       "name": "1796002851631_6299096236586213171_g9109049020169434416_c827c86f3857bfbdb89e27246c3fcddd.jpg",
-      "url": "Hinh anh/Tuyen truyen/1796002851631_6299096236586213171_g9109049020169434416_c827c86f3857bfbdb89e27246c3fcddd.jpg",
+      "url": "uploads/05_HoatDong_Dang_DoanThe/1796002851631_6299096236586213171_g9109049020169434416_c827c86f3857bfbdb89e27246c3fcddd.jpg",
       "size": "1.1 MB"
     }
   ],
@@ -3432,16 +3438,56 @@ function getCategoryUploadFolder(cat) {
   return folderMap[cat] || 'uploads/05_HoatDong_Dang_DoanThe';
 }
 
-// RESOLVE MEDIA URL (HIỂN THỊ ẢNH/VIDEO NGAY CẢ KHI MỞ FILE:// TRÊN MÁY TÍNH)
+// RESOLVE MEDIA URL & MULTI-TIER IMAGE FALLBACK (BẢO ĐẢM 100% HIỂN THỊ KHÔNG LỖI)
 function resolveMediaUrl(url) {
   if (!url) return '';
   if (/^(https?:|data:|blob:)/i.test(url)) return url;
-  // Ưu tiên đường dẫn tương đối để mở trực tiếp file:// trên máy tính (nếu lỗi fallback sẽ tự tải từ GitHub)
-  return encodeURI(url);
+  let clean = url.trim().replace(/\\/g, '/');
+  // Nếu có dạng Hinh anh/Tuyen truyen/... hoặc Hinh anh/Van hoa doc/... -> tự động chuyển sang uploads/05_HoatDong_Dang_DoanThe/...
+  if (clean.includes('Tuyen truyen') || clean.includes('Van hoa doc')) {
+    const fn = clean.split('/').pop();
+    clean = 'uploads/05_HoatDong_Dang_DoanThe/' + fn;
+  } else if (!clean.includes('/') && /\.(jpg|jpeg|png|webp|gif|bmp)$/i.test(clean)) {
+    if (clean !== 'BANNER_THCS_CANH_THUAN.jpg') {
+      clean = 'uploads/05_HoatDong_Dang_DoanThe/' + clean;
+    }
+  }
+  return encodeURI(clean);
 }
+
 function getGithubRawFallback(pathOrName) {
   if (!pathOrName || /^(https?:|data:|blob:)/i.test(pathOrName)) return pathOrName || '';
-  return `https://raw.githubusercontent.com/thcsbtcanhthuan/thcsbtcanhthuan.github.io/main/${encodeURI(pathOrName)}`;
+  const clean = pathOrName.trim().replace(/\\/g, '/');
+  const fn = clean.split('/').pop();
+  return `https://raw.githubusercontent.com/thcsbtcanhthuan/thcsbtcanhthuan.github.io/main/uploads/05_HoatDong_Dang_DoanThe/${encodeURI(fn)}`;
+}
+
+function handleSlideImageError(img) {
+  if (!img) return;
+  const step = parseInt(img.dataset.step || '0', 10);
+  const rawSrc = img.getAttribute('src') || '';
+  const fileName = rawSrc.split('/').pop().split('?')[0];
+
+  img.dataset.step = step + 1;
+
+  if (step === 0) {
+    // Bước 1: Thử tải từ uploads chuẩn trên GitHub Pages
+    img.src = 'https://thcsbtcanhthuan.github.io/uploads/05_HoatDong_Dang_DoanThe/' + fileName;
+  } else if (step === 1) {
+    // Bước 2: Thử tải từ GitHub Raw
+    img.src = 'https://raw.githubusercontent.com/thcsbtcanhthuan/thcsbtcanhthuan.github.io/main/uploads/05_HoatDong_Dang_DoanThe/' + fileName;
+  } else if (step === 2) {
+    // Bước 3: Thử thư mục cục bộ Hinh anh/Tuyen truyen/
+    img.src = 'Hinh%20anh/Tuyen%20truyen/' + fileName;
+  } else if (step === 3) {
+    // Bước 4: Thử thư mục cục bộ Hinh anh/Van hoa doc/
+    img.src = 'Hinh%20anh/Van%20hoa%20doc/' + fileName;
+  } else {
+    // Fallback an toàn: Dùng banner chính của trường, tuyệt đối không vỡ khung ảnh
+    img.onerror = null;
+    img.src = 'BANNER_THCS_CANH_THUAN.jpg';
+    img.alt = 'Trường THCS Bán trú Canh Thuận';
+  }
 }
 
 // MEDIA & FILE HELPERS
@@ -3506,7 +3552,7 @@ function updateSlideMediaDOM() {
   const isVid = isVideoFile(item.name, item.url);
   const mediaEl = isVid
     ? `<video src="${resolvedUrl}" controls playsinline class="slide-media-video" onplay="pauseAllMediaTimers()" onended="resumeAllMediaTimers()"></video>`
-    : `<img src="${resolvedUrl}" alt="${item.name}" class="slide-media-img" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='${fallbackUrl}';}" onclick="window.open(this.src, '_blank')" title="Bấm để xem ảnh phóng to">`;
+    : `<img src="${resolvedUrl}" alt="${item.name}" class="slide-media-img" onerror="handleSlideImageError(this)" onclick="window.open(this.src, '_blank')" title="Bấm để xem ảnh phóng to">`;
 
   const navHtml = currentMediaList.length > 1 ? `
     <button class="media-nav-btn media-nav-prev" onclick="prevPostMedia(event)" title="Ảnh/Video trước">❮</button>
