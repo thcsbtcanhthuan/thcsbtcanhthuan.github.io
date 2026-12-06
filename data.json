@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T09:00:29.413Z",
+  "updatedAt": "2026-12-06T09:01:16.219Z",
   "siteLocked": false,
   "siteLockMessage": "Cổng thông tin điện tử nhà trường đang tạm khóa để bảo trì & kiểm duyệt định kỳ. Quý Thầy Cô, Phụ huynh và Học sinh vui lòng quay lại sau!",
   "schoolStats": {
@@ -194,11 +194,32 @@
       "note": "Sân chào cờ, sân bóng chuyền, Wifi phủ sóng toàn trường"
     }
   ],
-  "pinnedNoticeId": "1796031944792",
+  "pinnedNoticeId": "1796547676210",
   "hiddenDefaultIds": [
     "1796001870920"
   ],
   "posts": [
+    {
+      "id": 1796547676210,
+      "title": "📢 VĂN PHÒNG THƯỜNG TRỰC PHÒNG CHỐNG THIÊN TAI TỈNH GIA LAI THÔNG BÁO:",
+      "category": "05",
+      "categoryName": "🏛️ Hoạt Động - Đảng - Đoàn Thể",
+      "content": "📢 Ngày 06/12/2026, VĂN PHÒNG THƯỜNG TRỰC PHÒNG CHỐNG THIÊN TAI TỈNH GIA LAI THÔNG BÁO tin ÁP THẤP NHIỆT ĐỚI trên Biển Đông!",
+      "date": "6/12/2026",
+      "weekName": "",
+      "applyDate": "",
+      "fileName": "1796547074462_3959790657270440109_g2350666315263090118_55a23c78361ad688dd0bf36bfcca8ef4.jpg",
+      "fileUrl": "uploads/05_HoatDong_Dang_DoanThe/1796547074462_3959790657270440109_g2350666315263090118_55a23c78361ad688dd0bf36bfcca8ef4.jpg",
+      "fileSize": "1.0 MB",
+      "files": [
+        {
+          "name": "1796547074462_3959790657270440109_g2350666315263090118_55a23c78361ad688dd0bf36bfcca8ef4.jpg",
+          "url": "uploads/05_HoatDong_Dang_DoanThe/1796547074462_3959790657270440109_g2350666315263090118_55a23c78361ad688dd0bf36bfcca8ef4.jpg",
+          "size": "1.0 MB"
+        }
+      ],
+      "isImportant": true
+    },
     {
       "id": 1796521788991,
       "title": "🔔 SÔI NỔI HỘI THI “RUNG CHUÔNG VÀNG” DÀNH CHO HỌC SINH KHỐI 6 – NĂM HỌC 2026–2027 ✨",
