@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T09:45:44.794Z",
+  "updatedAt": "2026-12-06T01:49:49.002Z",
   "siteLocked": false,
   "siteLockMessage": "Cổng thông tin điện tử nhà trường đang tạm khóa để bảo trì & kiểm duyệt định kỳ. Quý Thầy Cô, Phụ huynh và Học sinh vui lòng quay lại sau!",
   "schoolStats": {
@@ -199,6 +199,37 @@
     "1796001870920"
   ],
   "posts": [
+    {
+      "id": 1796521788991,
+      "title": "🔔 SÔI NỔI HỘI THI “RUNG CHUÔNG VÀNG” DÀNH CHO HỌC SINH KHỐI 6 – NĂM HỌC 2026–2027 ✨",
+      "category": "05",
+      "categoryName": "🏛️ Hoạt Động - Đảng - Đoàn Thể",
+      "content": "✨ Vừa qua, Tổ Xã hội – Trường THCS Bán trú Canh Thuận đã tổ chức thành công Hội thi “Rung Chuông Vàng” dành cho học sinh Khối 6 – năm học 2026–2027, mang đến một sân chơi trí tuệ bổ ích, hào hứng và tràn đầy năng lượng tích cực cho các em học sinh.\n\n🌸 Điểm nhấn ấn tượng của Hội thi năm nay chính là sự hòa quyện tuyệt đẹp giữa bản sắc truyền thống và hơi thở chuyển đổi số: trong những bộ trang phục thổ cẩm Chăm – Ba Na rực rỡ cùng chiếc khăn quàng đỏ thắm, các thí sinh Khối 6 đã tự tin tranh tài qua hệ thống câu hỏi đa dạng và sử dụng thẻ quét thông minh (Plickers) để các thầy cô chấm đáp án nhanh chóng, khách quan, hiện đại ngay trên sàn thi đấu.\n\n🎓 Hội thi không chỉ giúp các em củng cố kiến thức, rèn luyện tư duy nhanh nhạy, bản lĩnh tự tin trước tập thể mà còn lan tỏa tinh thần “Học mà chơi – Chơi mà học”, thông qua Hoạt động trải nghiệm để tiếp thêm niềm yêu thích và động lực đến trường mỗi ngày dưới mái trường THCS Bán trú Canh Thuận thân yêu! 💐👏\n\n#THCSBanTruCanhThuan #RungChuongVang #ToXaHoi #ChuyenDoiSoGiaoDuc #VanCanhGiaLai",
+      "date": "6/12/2026",
+      "weekName": "",
+      "applyDate": "",
+      "fileName": "1796432459944_8625736601083109869_8625736601083109869_574f35b78abb66587eaa8a984878d92c.jpg",
+      "fileUrl": "uploads/05_HoatDong_Dang_DoanThe/1796432459944_8625736601083109869_8625736601083109869_574f35b78abb66587eaa8a984878d92c.jpg",
+      "fileSize": "382 KB",
+      "files": [
+        {
+          "name": "1796432459944_8625736601083109869_8625736601083109869_574f35b78abb66587eaa8a984878d92c.jpg",
+          "url": "uploads/05_HoatDong_Dang_DoanThe/1796432459944_8625736601083109869_8625736601083109869_574f35b78abb66587eaa8a984878d92c.jpg",
+          "size": "382 KB"
+        },
+        {
+          "name": "1796432464515_8625736601083109869_8625736601083109869_e60d861c78af7a89bdf5e279501ad018.jpg",
+          "url": "uploads/05_HoatDong_Dang_DoanThe/1796432464515_8625736601083109869_8625736601083109869_e60d861c78af7a89bdf5e279501ad018.jpg",
+          "size": "1.1 MB"
+        },
+        {
+          "name": "1796519167736_8625736601083109869_8625736601083109869_30549b6327b3ea75b080cef257d7c8f7.jpg",
+          "url": "uploads/05_HoatDong_Dang_DoanThe/1796519167736_8625736601083109869_8625736601083109869_30549b6327b3ea75b080cef257d7c8f7.jpg",
+          "size": "265 KB"
+        }
+      ],
+      "isImportant": true
+    },
     {
       "id": 1796031944792,
       "title": "RỘN RÃ \"CHUYẾN XE TRI THỨC\": THƯ VIỆN TỈNH GIA LAI MANG KHÔNG GIAN ĐỌC SÁCH Ý NGHĨA ĐẾN VỚI HỌC SINH BÁN TRÚ CANH THUẬN",
