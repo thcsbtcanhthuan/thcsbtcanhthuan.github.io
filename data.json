@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T09:06:43.369Z",
+  "updatedAt": "2026-12-07T22:40:13.586Z",
   "siteLocked": false,
   "siteLockMessage": "Cổng thông tin điện tử nhà trường đang tạm khóa để bảo trì & kiểm duyệt định kỳ. Quý Thầy Cô, Phụ huynh và Học sinh vui lòng quay lại sau!",
   "schoolStats": {
@@ -206,16 +206,16 @@
       "categoryName": "📅 Thời Khóa Biểu Nhà Trường",
       "content": "Trường THCS Bán trú Canh Thuận cập nhật Thời Khóa Biểu áp dụng Tuần 14 (ngày 07/12/2026)",
       "date": "6/12/2026",
-      "weekName": "Tuần 14",
-      "applyDate": "07/12/2026",
+      "weekName": "Thời Khóa Biểu áp dụng Tuần 14 (ngày 07/12/2026)",
+      "applyDate": "8/12/2026",
       "fileName": "TKB Tuan 14 (061226) T14.xls",
       "fileUrl": "uploads/02_ThoiKhoaBieu/TKB Tuan 14 (061226) T14.xls",
-      "fileSize": "49 KB",
+      "fileSize": "48 KB",
       "files": [
         {
           "name": "TKB Tuan 14 (061226) T14.xls",
           "url": "uploads/02_ThoiKhoaBieu/TKB Tuan 14 (061226) T14.xls",
-          "size": "49 KB"
+          "size": "48 KB"
         }
       ],
       "isImportant": true
